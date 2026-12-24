@@ -98,9 +98,9 @@ const DEFAULT_DATA = {
   // 80년대 3곡 · 90년대 7곡 · 2000~2007년 6곡
   music: [
     { era: '1988년', title: '붉은 노을', artist: '이문세', youtubeId: 'vO2Ve4nhNtk', startSec: 0 },
-    { era: '1988년', title: '그대에게', artist: '무한궤도', youtubeId: '09xTguEnXQk', startSec: 0 },
+    { era: '1988년', title: '그대에게', artist: '무한궤도', youtubeId: 'H-_apFWQZDE', startSec: 0 },
     { era: '1987년', title: '어젯밤 이야기', artist: '소방차', youtubeId: '2wyk6mnm1FA', startSec: 0 },
-    { era: '1992년', title: '난 알아요', artist: '서태지와 아이들', youtubeId: 'OEDHEzs5kyk', startSec: 0 },
+    { era: '1992년', title: '난 알아요', artist: '서태지와 아이들', youtubeId: 't475OpPObSg', startSec: 0 },
     { era: '1995년', title: '잘못된 만남', artist: '김건모', youtubeId: 'n2AsXQtK8aA', startSec: 0 },
     { era: '1997년', title: '해변의 여인', artist: '쿨 (COOL)', youtubeId: 'GuKqGf74XF0', startSec: 0 },
     { era: '1996년', title: '캔디 (Candy)', artist: 'H.O.T.', youtubeId: 'i54a8uRJOp4', startSec: 0 },
