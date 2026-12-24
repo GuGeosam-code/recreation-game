@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3학년 해단식 레크레이션</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+KR:wght@500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-shell">
+    <!-- 상단 헤더 & 실시간 점수판 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="brand-btn" id="btn-home" title="게임 로비로 이동">
+          <span class="brand-badge">LIVE</span>
+          <span id="topbar-title">3학년 해단식</span>
+        </button>
+      </div>
+
+      <div class="scoreboard" id="scoreboard"></div>
+
+      <div class="topbar-right">
+        <button class="icon-btn" id="btn-sfx-toggle" title="효과음 켜기/끄기">🔊 효과음</button>
+        <button class="icon-btn" id="btn-fullscreen" title="전체화면 (F11)">⛶ 전체화면</button>
+        <button class="icon-btn" id="btn-settings" title="진행자 설정 및 리허설">⚙️ 설정</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== 1. 오프닝 타이틀 ==================== -->
+      <section class="view active" id="view-opening">
+        <div class="opening-card">
+          <h1 class="opening-title" id="opening-title" style="margin-bottom: 30px;">3학년 해단식</h1>
+          <div class="opening-meta-row" id="opening-meta"></div>
+          <div class="opening-actions">
+            <button class="btn btn-gold btn-lg" id="btn-start-show">▶ PRESS START · 게임 시작</button>
+            <button class="btn btn-outline" id="btn-open-settings-hero">⚙️ 문제·음원 미리 점검</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. 게임 로비 ==================== -->
+      <section class="view" id="view-lobby">
+        <div class="game-grid">
+          <button class="game-card" data-game="chosung">
+            <div class="game-card-top">
+              <span class="game-num-badge">ROUND 1</span>
+              <span class="game-time-badge">약 10분 · 10문제</span>
+            </div>
+            <h3>🔤 학교 초성 퀴즈</h3>
+            <div class="game-card-footer">
+              <span>시작하기 →</span>
+              <span class="done-tag" id="done-chosung" style="display:none;">진행 완료</span>
+            </div>
+          </button>
+
+          <button class="game-card" data-game="topics">
+            <div class="game-card-top">
+              <span class="game-num-badge">ROUND 2</span>
+              <span class="game-time-badge">약 15분 · 10주제</span>
+            </div>
+            <h3>🗣️ 줄줄이 말해요</h3>
+            <div class="game-card-footer">
+              <span>시작하기 →</span>
+              <span class="done-tag" id="done-topics" style="display:none;">진행 완료</span>
+            </div>
+          </button>
+
+          <button class="game-card" data-game="relay">
+            <div class="game-card-top">
+              <span class="game-num-badge">ROUND 3</span>
+              <span class="game-time-badge">약 15분 · 팀당 4개</span>
+            </div>
+            <h3>🎨 릴레이 그림</h3>
+            <div class="game-card-footer">
+              <span>시작하기 →</span>
+              <span class="done-tag" id="done-relay" style="display:none;">진행 완료</span>
+            </div>
+          </button>
+
+          <button class="game-card" data-game="music">
+            <div class="game-card-top">
+              <span class="game-num-badge">ROUND 4</span>
+              <span class="game-time-badge">약 18분 · 16곡</span>
+            </div>
+            <h3>🎵 1초 전주 퀴즈</h3>
+            <div class="game-card-footer">
+              <span>시작하기 →</span>
+              <span class="done-tag" id="done-music" style="display:none;">진행 완료</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="lobby-footer">
+          <button class="secret-hidden-btn" id="btn-secret-hidden" title="히든 뒤집기 라운드 (단축키: Shift + H)">👑</button>
+          <button class="btn btn-gold" id="btn-go-finale">🏆 최종 우승</button>
+          <button class="btn btn-outline btn-sm" id="btn-back-opening">오프닝 화면</button>
+        </div>
+      </section>
+
+      <!-- ==================== 2.5 게임 진행 방법 설명 (브리핑) ==================== -->
+      <section class="view" id="view-intro">
+        <div class="intro-card">
+          <div class="intro-top-badges">
+            <span class="game-num-badge" id="intro-round-badge">ROUND 1</span>
+            <span class="game-time-badge" id="intro-meta-badge">약 12분 · 12문제</span>
+          </div>
+          <div class="intro-icon" id="intro-icon">🔤</div>
+          <h2 class="intro-title" id="intro-title">학교 초성 퀴즈</h2>
+          <p class="intro-subtitle" id="intro-subtitle">진행 방법을 확인한 뒤 게임을 시작하세요!</p>
+
+          <div class="intro-rules-list" id="intro-rules-list"></div>
+
+          <div class="intro-scoring-box" id="intro-scoring-box"></div>
+
+          <div class="opening-actions">
+            <button class="btn btn-outline" data-back-lobby>← 로비로</button>
+            <button class="btn btn-gold btn-lg" id="btn-intro-start">🚀 게임 시작하기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 게임 1: 학교 초성 퀴즈 ==================== -->
+      <section class="view" id="view-chosung">
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <button class="btn btn-outline btn-sm" data-back-lobby>← 로비</button>
+            <button class="btn btn-outline btn-sm" data-show-intro="chosung">📖 룰 보기</button>
+            <h2 class="stage-title">🔤 학교 초성 퀴즈</h2>
+          </div>
+          <span class="progress-pill" id="chosung-progress">1 / 10</span>
+        </div>
+
+        <div class="stage-card clickable" id="chosung-stage">
+          <div class="chosung-boxes" id="chosung-boxes"></div>
+          <div class="hint-box" id="chosung-hint" style="display:none;"></div>
+          <div class="answer-reveal-box" id="chosung-answer" style="display:none;"></div>
+          <div class="click-guide" id="chosung-click-guide">화면을 클릭하거나 Space를 누르면 정답이 공개됩니다 (힌트 필요 시 H 키 또는 힌트 제시 버튼)</div>
+        </div>
+
+        <div class="stage-controls">
+          <button class="btn btn-outline" id="chosung-prev">← 이전 문제</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-sky" id="chosung-btn-hint">💡 힌트 제시</button>
+            <button class="btn btn-gold" id="chosung-btn-answer">✨ 정답 공개</button>
+            <button class="btn btn-coral btn-sm" id="chosung-btn-wrong">❌ 땡</button>
+          </div>
+          <button class="btn btn-outline" id="chosung-next">다음 문제 →</button>
+        </div>
+
+        <div class="quick-score-bar" id="chosung-score-bar"></div>
+        <div class="number-dots" id="chosung-dots"></div>
+      </section>
+
+      <!-- ==================== 게임 2: 줄줄이 말해요 ==================== -->
+      <section class="view" id="view-topics">
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <button class="btn btn-outline btn-sm" data-back-lobby>← 로비</button>
+            <button class="btn btn-outline btn-sm" data-show-intro="topics">📖 룰 보기</button>
+            <h2 class="stage-title">🗣️ 줄줄이 말해요</h2>
+          </div>
+          <span class="progress-pill" id="topics-progress">1 / 10</span>
+        </div>
+
+        <div class="stage-card clickable" id="topics-stage">
+          <div class="topic-blind" id="topics-blind">👇 클릭하면 주제가 공개되고 바로 시작합니다!</div>
+          <div class="topic-display" id="topics-display" style="display:none;"></div>
+
+          <div class="timer-panel" id="topics-timer-panel">
+            <div class="timer-digits" id="topics-timer-digits">15</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button class="btn btn-gold btn-sm" id="topics-timer-start">▶ 시작</button>
+              <button class="btn btn-outline btn-sm" id="topics-timer-reset">↺ 리셋</button>
+              <button class="btn btn-outline btn-sm" data-topic-sec="15">15초</button>
+              <button class="btn btn-outline btn-sm" data-topic-sec="20">20초</button>
+              <button class="btn btn-outline btn-sm" data-topic-sec="30">30초</button>
+            </div>
+          </div>
+          <div class="click-guide">카드를 클릭하거나 Space를 누르면 주제가 공개되고 바로 타이머가 시작됩니다</div>
+        </div>
+
+        <div class="stage-controls">
+          <button class="btn btn-outline" id="topics-prev">← 이전 주제</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-gold" id="topics-btn-reveal">✨ 주제 공개</button>
+            <button class="btn btn-emerald btn-sm" id="topics-btn-ok">⭕ 통과</button>
+            <button class="btn btn-coral btn-sm" id="topics-btn-fail">❌ 땡</button>
+          </div>
+          <button class="btn btn-outline" id="topics-next">다음 주제 →</button>
+        </div>
+
+        <div class="quick-score-bar" id="topics-score-bar"></div>
+        <div class="number-dots" id="topics-dots"></div>
+      </section>
+
+      <!-- ==================== 게임 3: 릴레이 그림 ==================== -->
+      <section class="view" id="view-relay">
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <button class="btn btn-outline btn-sm" data-back-lobby>← 로비</button>
+            <button class="btn btn-outline btn-sm" data-show-intro="relay">📖 룰 보기</button>
+            <h2 class="stage-title">🎨 릴레이 그림</h2>
+          </div>
+          <span class="progress-pill" id="relay-progress">1 / 4</span>
+        </div>
+
+        <div class="team-tabs" id="relay-team-tabs"></div>
+
+        <div class="stage-card clickable" id="relay-stage">
+          <div class="relay-blind-card" id="relay-blind">
+            <div class="relay-blind-icon">🙈</div>
+            <div class="relay-blind-text">
+              정답자는 화면을 등지고 서주세요!<br />
+              준비가 끝나면 클릭해 제시어를 확인하세요.
+            </div>
+          </div>
+
+          <div id="relay-revealed" style="display:none;">
+            <span class="relay-category" id="relay-category">학교생활</span>
+            <div class="relay-word" id="relay-word">야간자율학습</div>
+          </div>
+
+          <div class="relay-banner" id="relay-switch-banner" style="display:none;">🔔 다음 주자 교대하세요!</div>
+
+          <div class="timer-panel" id="relay-timer-panel">
+            <div class="timer-digits" id="relay-timer-digits">60</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button class="btn btn-gold btn-sm" id="relay-timer-start">▶ 릴레이 시작</button>
+              <button class="btn btn-outline btn-sm" id="relay-timer-reset">↺ 리셋</button>
+              <button class="btn btn-outline btn-sm" data-relay-sec="60">60초 (15초 교대)</button>
+              <button class="btn btn-outline btn-sm" data-relay-sec="90">90초 (15초 교대)</button>
+            </div>
+          </div>
+          <div class="click-guide">화면을 클릭하면 제시어가 공개/가림 전환됩니다</div>
+        </div>
+
+        <div class="stage-controls">
+          <button class="btn btn-outline" id="relay-prev">← 이전 제시어</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-gold" id="relay-btn-toggle">👁️ 제시어 공개/가리기</button>
+            <button class="btn btn-emerald" id="relay-btn-correct">🎉 정답!</button>
+          </div>
+          <button class="btn btn-outline" id="relay-next">다음 제시어 →</button>
+        </div>
+
+        <div class="quick-score-bar" id="relay-score-bar"></div>
+        <div class="number-dots" id="relay-dots"></div>
+      </section>
+
+      <!-- ==================== 게임 4: 1초 전주 퀴즈 ==================== -->
+      <section class="view" id="view-music">
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <button class="btn btn-outline btn-sm" data-back-lobby>← 로비</button>
+            <button class="btn btn-outline btn-sm" data-show-intro="music">📖 룰 보기</button>
+            <h2 class="stage-title">🎵 1초 전주 퀴즈 (80년대~2007년)</h2>
+          </div>
+          <span class="progress-pill" id="music-progress">1 / 16</span>
+        </div>
+
+        <div class="file-warning-banner" id="file-protocol-warning" style="display:none;">
+          ⚠️ <strong>유튜브 자동 재생 안내:</strong> 현재 파일을 직접(<code>file://</code>) 열었습니다. 유튜브 정책상 <code>file://</code>에서는 임베드 재생이 차단될 수 있으니, 폴더 안의 <strong><code>시작하기.bat</code></strong>를 더블클릭해서 실행해 주세요!
+        </div>
+
+        <div class="stage-card" id="music-stage">
+          <span class="music-era-badge" id="music-era">1988년</span>
+
+          <div class="vinyl-wrapper">
+            <div class="equalizer" id="music-eq">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+
+            <div class="music-controls">
+              <button class="btn btn-gold btn-lg" id="music-play-1s">▶ 1초(20점)</button>
+              <button class="btn btn-sky" id="music-play-3s">🎧 3초(10점)</button>
+              <button class="btn btn-sky" id="music-play-5s">🎧 5초(5점)</button>
+              <button class="btn btn-emerald" id="music-play-full">🎶 계속 듣기</button>
+              <button class="btn btn-outline" id="music-stop">⏹ 정지</button>
+            </div>
+            <div class="music-status" id="music-status">버튼을 눌러 1초 전주를 재생하세요</div>
+          </div>
+
+          <div class="music-answer-box" id="music-answer-box" style="display:none;">
+            <div class="music-answer-title" id="music-answer-title">붉은 노을</div>
+            <div class="music-answer-artist" id="music-answer-artist">이문세 (1988년)</div>
+          </div>
+
+          <div id="yt-player-host" class="yt-hidden-wrap">
+            <div id="yt-player"></div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <button class="btn btn-gold" id="music-btn-reveal">✨ 정답 공개 (클릭)</button>
+            <button class="btn btn-outline btn-sm" id="music-btn-open-yt" title="임베드 차단 시 유튜브에서 바로 열기">↗️ 유튜브 새 탭</button>
+          </div>
+        </div>
+
+        <div class="stage-controls">
+          <button class="btn btn-outline" id="music-prev">← 이전 곡</button>
+          <button class="btn btn-coral btn-sm" id="music-btn-wrong">❌ 땡</button>
+          <button class="btn btn-outline" id="music-next">다음 곡 →</button>
+        </div>
+
+        <div class="quick-score-bar" id="music-score-bar"></div>
+        <div class="number-dots" id="music-dots"></div>
+      </section>
+
+      <!-- ==================== 히든 라운드: 역사인물 퀴즈 ==================== -->
+      <section class="view" id="view-hidden">
+        <div class="stage-header">
+          <div class="stage-title-group">
+            <button class="btn btn-outline btn-sm" data-back-lobby>← 로비</button>
+            <h2 class="stage-title">👑 히든 뒤집기 · 역사인물 퀴즈</h2>
+          </div>
+          <div class="hidden-target-picker">
+            <label for="hidden-target-select">출제 인물:</label>
+            <select id="hidden-target-select" class="hidden-select"></select>
+          </div>
+        </div>
+
+        <div class="hidden-question-banner" id="hidden-question-banner">
+          Q. 다음 6명 중 「태조 왕건」은 몇 번일까요?
+        </div>
+
+        <div class="hidden-grid" id="hidden-grid"></div>
+
+        <div class="stage-controls">
+          <button class="btn btn-outline" id="hidden-btn-reset">↺ 다시 가리기</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-gold" id="hidden-btn-reveal">✨ 정답 공개</button>
+            <button class="btn btn-coral btn-sm" id="hidden-btn-wrong">❌ 땡</button>
+          </div>
+          <button class="btn btn-gold" id="hidden-btn-finale">🏆 최종 시상식 →</button>
+        </div>
+
+        <div class="quick-score-bar" id="hidden-score-bar"></div>
+      </section>
+
+      <!-- ==================== 5. 최종 우승 시상식 ==================== -->
+      <section class="view" id="view-finale">
+        <div class="finale-card">
+          <div class="trophy-icon">🏆</div>
+          <div class="opening-sparkle">FINAL RESULTS</div>
+          <div class="winner-name" id="finale-winner">남성팀 우승!</div>
+          <div class="ranking-list" id="finale-ranking"></div>
+          <div class="opening-actions">
+            <button class="btn btn-gold" id="btn-finale-confetti">🎊 축하 팡파레 다시 터뜨리기</button>
+            <button class="btn btn-outline" data-back-lobby>로비로 돌아가기</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 진행자 설정 / 리허설 모달 ==================== -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>⚙️ 진행자 설정 및 리허설</h3>
+        <button class="icon-btn" id="btn-close-settings">✕ 닫기</button>
+      </div>
+      <div class="modal-tabs" id="settings-tabs">
+        <button class="modal-tab active" data-tab="general">기본 / 팀 설정</button>
+        <button class="modal-tab" data-tab="chosung">초성 퀴즈 (10)</button>
+        <button class="modal-tab" data-tab="topics">줄줄이 말해요 (10)</button>
+        <button class="modal-tab" data-tab="relay">릴레이 그림 (8)</button>
+        <button class="modal-tab" data-tab="music">1초 전주 (16곡 · 테스트)</button>
+      </div>
+      <div class="modal-body" id="settings-body"></div>
+      <div class="modal-footer">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="btn-export-json">📤 설정 내보내기</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            📥 불러오기
+            <input type="file" id="input-import-json" accept=".json" style="display:none;" />
+          </label>
+          <button class="btn btn-coral btn-sm" id="btn-reset-default">↺ 기본값 초기화</button>
+        </div>
+        <button class="btn btn-gold btn-sm" id="btn-save-settings">💾 저장하고 닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
