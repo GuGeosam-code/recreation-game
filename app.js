@@ -933,13 +933,11 @@
         <div class="hidden-img-wrap">
           <img src="${item.image}" alt="보기 ${idx + 1}번" />
         </div>
-        <div class="hidden-caption">
-          ${
-            state.hiddenRevealed
-              ? `<div class="hidden-caption-name">${item.name}</div><div class="hidden-caption-drama">${item.drama} · ${item.era}</div>`
-              : `<div class="hidden-caption-mystery">${state.hiddenSelectedIdx === idx ? '✅ 선택됨' : `${idx + 1}번 후보`}</div>`
-          }
-        </div>
+        ${
+          state.hiddenRevealed
+            ? `<div class="hidden-caption"><div class="hidden-caption-name">${item.name}</div><div class="hidden-caption-drama">${item.drama} · ${item.era}</div></div>`
+            : ''
+        }
       `;
 
       card.addEventListener('click', () => {
