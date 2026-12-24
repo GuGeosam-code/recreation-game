@@ -403,15 +403,13 @@
     },
     hidden: {
       round: 'HIDDEN ROUND',
-      meta: '대역전 찬스 · 2단계 퀴즈',
+      meta: '대역전 찬스 · 스페셜 퀴즈',
       icon: '👑',
       title: '역사인물 퀴즈',
-      subtitle: '1단계 인물 맞히기 → 2단계 6명 중 진짜 얼굴 찾기! 대역전을 노려라!',
+      subtitle: '마지막 대역전을 노려라! 히든 역사인물 퀴즈!',
       rules: [
-        '<strong>1단계</strong>: 먼저 역사 퀴즈를 듣고 <strong>주인공 인물 이름</strong>을 맞힙니다!',
-        '<strong>2단계</strong>: 1단계를 맞히면 <strong>6명의 사극 역사 인물 초상화(①~⑥)</strong>가 공개됩니다!',
-        '6명 중 <strong>1단계 정답 인물이 몇 번인지</strong> 팀별로 상의해 최종 정답을 맞혀주세요!',
-        '정답을 공개하면 6명 전원의 정체와 드라마 제목이 한꺼번에 밝혀집니다!'
+        '화면에 출제되는 <strong>역사 인물 퀴즈</strong>의 정답을 맞혀주세요!',
+        '정답을 맞힌 팀에게 <strong>대역전 보너스 점수</strong>가 주어집니다!'
       ],
       scoring: '🔥 대역전 배점: 최종 정답 시 +50점 자동 부여!'
     }
@@ -926,15 +924,13 @@
         state.hiddenStage === 1 && !state.hiddenStage1Revealed ? 'hidden' : 'visible';
     }
 
-    const stepPill = $('#hidden-step-pill');
     const banner = $('#hidden-question-banner');
     const stage1Card = $('#hidden-stage1-card');
     const grid = $('#hidden-grid');
     const bottomRevealBtn = $('#hidden-btn-reveal');
 
     if (state.hiddenStage === 1) {
-      if (stepPill) stepPill.textContent = 'STEP 1 / 2';
-      banner.innerHTML = `STEP 1 · Q. <span>${stage1Q}</span>`;
+      banner.innerHTML = `Q. <span>${stage1Q}</span>`;
       stage1Card.style.display = 'flex';
       grid.style.display = 'none';
 
@@ -947,16 +943,15 @@
         answerBox.innerHTML = `<div class="hidden-stage1-answer">🎉 정답: ${target.name}</div>`;
         stage1RevealBtn.style.display = 'none';
         toStage2Btn.style.display = 'inline-flex';
-        bottomRevealBtn.textContent = '▶ 2단계로';
+        bottomRevealBtn.textContent = '▶ 다음으로';
       } else {
-        answerBox.innerHTML = `<div class="hidden-stage1-prompt">정답을 맞히면 2단계 사진 퀴즈가 열립니다! (클릭 또는 Space)</div>`;
+        answerBox.innerHTML = `<div class="hidden-stage1-prompt">정답을 외쳐주세요!</div>`;
         stage1RevealBtn.style.display = 'inline-flex';
         toStage2Btn.style.display = 'none';
-        bottomRevealBtn.textContent = '✨ 1단계 정답 공개';
+        bottomRevealBtn.textContent = '✨ 정답 공개';
       }
     } else {
-      if (stepPill) stepPill.textContent = 'STEP 2 / 2';
-      banner.innerHTML = `STEP 2 · Q. 다음 6명 중 <span>「${target.name}」</span>은 몇 번일까요?`;
+      banner.innerHTML = `Q. 다음 6명 중 <span>「${target.name}」</span>은 몇 번일까요?`;
       stage1Card.style.display = 'none';
       grid.style.display = 'grid';
       bottomRevealBtn.textContent = '✨ 정답 공개';
