@@ -457,7 +457,13 @@
     if (viewName === 'topics') renderTopics();
     if (viewName === 'relay') renderRelay();
     if (viewName === 'music') renderMusic();
-    if (viewName === 'hidden') renderHiddenQuiz();
+    if (viewName === 'hidden') {
+      state.hiddenStage = 1;
+      state.hiddenStage1Revealed = false;
+      state.hiddenSelectedIdx = null;
+      state.hiddenRevealed = false;
+      renderHiddenQuiz();
+    }
     if (viewName === 'finale') renderFinale();
   }
 
