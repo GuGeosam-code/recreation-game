@@ -1,0 +1,9 @@
+{
+  "install": "node -v && node --check server.js && node --check app.js && node --check data.js && node --check sound.js",
+  "terminals": [
+    {
+      "name": "Dev Server",
+      "command": "node server.js"
+    }
+  ]
+}
