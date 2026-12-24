@@ -155,7 +155,7 @@
   // ==================== 점수판 & 공통 UI ====================
   function renderTopHeader() {
     $('#topbar-title').textContent = data.eventTitle;
-    $('#opening-title').textContent = data.eventTitle;
+    $('#opening-title').textContent = '뒷정리 및 커피 쏘기배 게임';
     document.title = `${data.eventTitle} 레크레이션`;
 
     const metaWrap = $('#opening-meta');
@@ -1062,10 +1062,6 @@
           <input class="input" id="set-title" value="${escapeAttr(data.eventTitle)}" />
         </div>
         <div class="form-group">
-          <label>부제목</label>
-          <input class="input" id="set-subtitle" value="${escapeAttr(data.eventSubtitle)}" />
-        </div>
-        <div class="form-group">
           <label>팀 구성 및 점수 (최대 4팀)</label>
           <div class="editor-list" id="set-teams-list"></div>
           <div style="margin-top:10px; display:flex; gap:8px;">
@@ -1104,7 +1100,6 @@
       renderTeamRows();
 
       $('#set-title').addEventListener('input', (e) => (data.eventTitle = e.target.value));
-      $('#set-subtitle').addEventListener('input', (e) => (data.eventSubtitle = e.target.value));
       $('#btn-add-team').addEventListener('click', () => {
         if (data.teams.length >= 4) return showToast('최대 4팀까지 추가할 수 있습니다.');
         const palette = ['#60a5fa', '#f472b6', '#34d399', '#fbbf24'];
