@@ -423,7 +423,6 @@
     $('#intro-meta-badge').textContent = info.meta;
     $('#intro-icon').textContent = info.icon;
     $('#intro-title').textContent = info.title;
-    $('#intro-subtitle').textContent = info.subtitle;
     $('#intro-scoring-box').textContent = info.scoring;
 
     const listEl = $('#intro-rules-list');
