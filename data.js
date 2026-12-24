@@ -109,7 +109,7 @@ const DEFAULT_DATA = {
     { era: '1999년', title: '와 (Wa)', artist: '이정현', youtubeId: '-ewABj7LKH0', startSec: 0 },
     { era: '2000년', title: '촛불하나', artist: 'god', youtubeId: 'IJRo4GJqTfE', startSec: 0 },
     { era: '2002년', title: 'No.1', artist: '보아 (BoA)', youtubeId: 'n01q2Gqiap4', startSec: 0 },
-    { era: '2005년', title: '가시', artist: '버즈 (Buzz)', youtubeId: '2I75ion7CAc', startSec: 0 },
+    { era: '2005년', title: '가시', artist: '버즈 (Buzz)', youtubeId: 'KlIzxf3ViLY', startSec: 0 },
     { era: '2004년', title: '눈의 꽃', artist: '박효신', youtubeId: 'AqwyuF0Rp8k', startSec: 0 },
     { era: '2007년', title: '거짓말', artist: '빅뱅 (BIGBANG)', youtubeId: 'ZwKA-9t3T8E', startSec: 0 },
     { era: '2007년', title: 'Tell Me', artist: '원더걸스', youtubeId: '2nxIYH11FhM', startSec: 0 }
