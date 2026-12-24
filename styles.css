@@ -1261,6 +1261,96 @@ html, body {
   color: var(--yellow);
 }
 
+.hidden-step-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--border-ink);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 900;
+  box-shadow: 0 2px 0 var(--border-ink);
+}
+
+.hidden-stage1-card {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+  border: 3.5px solid var(--border-ink);
+  border-radius: 22px;
+  padding: 28px 32px;
+  margin-bottom: 10px;
+  box-shadow: 0 8px 0 var(--border-ink), 0 18px 40px rgba(79, 70, 229, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.hidden-stage1-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: #141833;
+  color: var(--yellow);
+  border: 2.5px solid var(--border-ink);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.hidden-stage1-question {
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.hidden-stage1-answer-box {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden-stage1-prompt {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 700;
+  color: var(--ink-mid);
+  padding: 12px 24px;
+  border-radius: 14px;
+  background: #f1f5f9;
+  border: 2px dashed #94a3b8;
+}
+
+.hidden-stage1-answer {
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 900;
+  color: #15803d;
+  background: #dcfce7;
+  border: 3px solid #16a34a;
+  border-radius: 18px;
+  padding: 12px 34px;
+  box-shadow: 0 5px 0 #15803d;
+  animation: popIn 0.28s ease;
+}
+
+.hidden-stage1-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
 .hidden-grid {
   width: 100%;
   flex: 1;

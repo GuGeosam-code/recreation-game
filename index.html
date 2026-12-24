@@ -316,28 +316,41 @@
         <div class="number-dots" id="music-dots"></div>
       </section>
 
-      <!-- ==================== 히든 라운드: 역사인물 퀴즈 ==================== -->
+      <!-- ==================== 히든 라운드: 2단계 역사인물 퀴즈 ==================== -->
       <section class="view" id="view-hidden">
         <div class="stage-header">
           <div class="stage-title-group">
             <button class="btn btn-outline btn-sm" data-back-lobby>← 로비</button>
             <h2 class="stage-title">👑 히든 뒤집기 · 역사인물 퀴즈</h2>
+            <span class="hidden-step-pill" id="hidden-step-pill">STEP 1 / 2</span>
           </div>
-          <div class="hidden-target-picker">
+          <div class="hidden-target-picker" id="hidden-target-picker">
             <label for="hidden-target-select">출제 인물:</label>
             <select id="hidden-target-select" class="hidden-select"></select>
           </div>
         </div>
 
         <div class="hidden-question-banner" id="hidden-question-banner">
-          Q. 다음 6명 중 「태조 왕건」은 몇 번일까요?
+          STEP 1 · Q. 고려를 건국한 인물은?
         </div>
 
-        <div class="hidden-grid" id="hidden-grid"></div>
+        <div class="hidden-stage1-card" id="hidden-stage1-card">
+          <div class="hidden-stage1-badge">STEP 1 · 인물 맞히기</div>
+          <div class="hidden-stage1-question" id="hidden-stage1-question">고려를 건국한 인물은?</div>
+          <div class="hidden-stage1-answer-box" id="hidden-stage1-answer-box">
+            <div class="hidden-stage1-prompt">정답을 맞히면 2단계 사진 퀴즈가 열립니다! (클릭 또는 Space)</div>
+          </div>
+          <div class="hidden-stage1-actions">
+            <button class="btn btn-gold btn-lg" id="hidden-btn-stage1-reveal">✨ 1단계 정답 공개</button>
+            <button class="btn btn-cyan btn-lg" id="hidden-btn-to-stage2" style="display:none;">▶ 2단계 사진 퀴즈로 이동</button>
+          </div>
+        </div>
+
+        <div class="hidden-grid" id="hidden-grid" style="display:none;"></div>
 
         <div class="hidden-bottom-bar">
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <button class="btn btn-outline btn-sm" id="hidden-btn-reset">↺ 다시 가리기</button>
+            <button class="btn btn-outline btn-sm" id="hidden-btn-reset">↺ 1단계부터 다시</button>
             <button class="btn btn-gold btn-sm" id="hidden-btn-reveal">✨ 정답 공개</button>
             <button class="btn btn-coral btn-sm" id="hidden-btn-wrong">❌ 땡</button>
           </div>

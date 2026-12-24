@@ -55,7 +55,9 @@
     musicRevealed: {},
     musicHintLevel: {}, // idx -> 1(1초), 3(3초 힌트), 5(5초 힌트)
 
-    // 히든 라운드: 역사인물 퀴즈
+    // 히든 라운드: 2단계 역사인물 퀴즈
+    hiddenStage: 1, // 1: 1단계 인물 맞히기, 2: 2단계 6명 중 사진 찾기
+    hiddenStage1Revealed: false,
     hiddenSelectedIdx: null,
     hiddenRevealed: false,
 
@@ -319,6 +321,8 @@
             state.musicRevealed[state.musicIdx] = true;
             renderMusic();
           } else if (gameKey === 'hidden' && !state.hiddenRevealed) {
+            state.hiddenStage = 2;
+            state.hiddenStage1Revealed = true;
             state.hiddenRevealed = true;
             renderHiddenQuiz();
             launchConfetti(100);
@@ -399,16 +403,17 @@
     },
     hidden: {
       round: 'HIDDEN ROUND',
-      meta: '대역전 찬스 · 1문제 (6지선다)',
+      meta: '대역전 찬스 · 2단계 퀴즈',
       icon: '👑',
       title: '역사인물 퀴즈',
-      subtitle: '6명의 역사 인물 사진 중 진짜 정답을 찾아 대역전을 노려라!',
+      subtitle: '1단계 인물 맞히기 → 2단계 6명 중 진짜 얼굴 찾기! 대역전을 노려라!',
       rules: [
-        '화면에 <strong>6명의 사극 역사 인물 초상화(①~⑥)</strong>가 동시에 공개됩니다.',
-        '상단 문제에 해당하는 <strong>역사 인물이 몇 번인지</strong> 팀별로 상의해 맞혀주세요!',
+        '<strong>1단계</strong>: 먼저 역사 퀴즈를 듣고 <strong>주인공 인물 이름</strong>을 맞힙니다!',
+        '<strong>2단계</strong>: 1단계를 맞히면 <strong>6명의 사극 역사 인물 초상화(①~⑥)</strong>가 공개됩니다!',
+        '6명 중 <strong>1단계 정답 인물이 몇 번인지</strong> 팀별로 상의해 최종 정답을 맞혀주세요!',
         '정답을 공개하면 6명 전원의 정체와 드라마 제목이 한꺼번에 밝혀집니다!'
       ],
-      scoring: '🔥 대역전 배점: 정답 시 +50점 자동 부여!'
+      scoring: '🔥 대역전 배점: 최종 정답 시 +50점 자동 부여!'
     }
   };
 
@@ -888,15 +893,22 @@
     }
   }
 
-  // ==================== 히든 라운드: 역사인물 퀴즈 ====================
+  // ==================== 히든 라운드: 2단계 역사인물 퀴즈 ====================
   function renderHiddenQuiz() {
     const hq = data.hiddenQuiz || DEFAULT_DATA.hiddenQuiz;
     const choices = hq.choices || [];
     if (!choices.length) return;
     const targetIdx = Math.max(0, Math.min(hq.targetIndex ?? 0, choices.length - 1));
     const target = choices[targetIdx];
+    const fallbackTarget = DEFAULT_DATA.hiddenQuiz.choices[targetIdx];
+    const stage1Q =
+      target.stage1Question ||
+      fallbackTarget?.stage1Question ||
+      `${target.era}의 주인공은?`;
 
     // 진행자 출제 인물 드롭다운 (정답 번호 스포일러 방지를 위해 번호 숨김 + 가나다순 정렬)
+    // 1단계 정답 공개 전에는 화면 스포일러 방지를 위해 드롭다운 숨김
+    const picker = $('#hidden-target-picker');
     const sel = $('#hidden-target-select');
     sel.innerHTML = '';
     choices
@@ -909,46 +921,82 @@
         if (item.idx === targetIdx) opt.selected = true;
         sel.appendChild(opt);
       });
+    if (picker) {
+      picker.style.visibility =
+        state.hiddenStage === 1 && !state.hiddenStage1Revealed ? 'hidden' : 'visible';
+    }
 
-    // 문제 배너
-    $('#hidden-question-banner').innerHTML = `Q. 다음 6명 중 <span>「${target.name}」</span>은 몇 번일까요?`;
-
-    // 6개 선택지 카드
+    const stepPill = $('#hidden-step-pill');
+    const banner = $('#hidden-question-banner');
+    const stage1Card = $('#hidden-stage1-card');
     const grid = $('#hidden-grid');
-    grid.innerHTML = '';
-    choices.forEach((item, idx) => {
-      const card = document.createElement('div');
-      let cls = 'hidden-choice-card';
-      if (state.hiddenRevealed) {
-        if (idx === targetIdx) cls += ' correct';
-        else cls += ' dimmed';
-      } else if (state.hiddenSelectedIdx === idx) {
-        cls += ' selected';
+    const bottomRevealBtn = $('#hidden-btn-reveal');
+
+    if (state.hiddenStage === 1) {
+      if (stepPill) stepPill.textContent = 'STEP 1 / 2';
+      banner.innerHTML = `STEP 1 · Q. <span>${stage1Q}</span>`;
+      stage1Card.style.display = 'flex';
+      grid.style.display = 'none';
+
+      $('#hidden-stage1-question').textContent = stage1Q;
+      const answerBox = $('#hidden-stage1-answer-box');
+      const stage1RevealBtn = $('#hidden-btn-stage1-reveal');
+      const toStage2Btn = $('#hidden-btn-to-stage2');
+
+      if (state.hiddenStage1Revealed) {
+        answerBox.innerHTML = `<div class="hidden-stage1-answer">🎉 정답: ${target.name}</div>`;
+        stage1RevealBtn.style.display = 'none';
+        toStage2Btn.style.display = 'inline-flex';
+        bottomRevealBtn.textContent = '▶ 2단계로';
+      } else {
+        answerBox.innerHTML = `<div class="hidden-stage1-prompt">정답을 맞히면 2단계 사진 퀴즈가 열립니다! (클릭 또는 Space)</div>`;
+        stage1RevealBtn.style.display = 'inline-flex';
+        toStage2Btn.style.display = 'none';
+        bottomRevealBtn.textContent = '✨ 1단계 정답 공개';
       }
-      card.className = cls;
+    } else {
+      if (stepPill) stepPill.textContent = 'STEP 2 / 2';
+      banner.innerHTML = `STEP 2 · Q. 다음 6명 중 <span>「${target.name}」</span>은 몇 번일까요?`;
+      stage1Card.style.display = 'none';
+      grid.style.display = 'grid';
+      bottomRevealBtn.textContent = '✨ 정답 공개';
 
-      card.innerHTML = `
-        <span class="hidden-num-badge">${idx + 1}</span>
-        ${state.hiddenRevealed && idx === targetIdx ? '<span class="hidden-answer-tag">🎉 정답!</span>' : ''}
-        <div class="hidden-img-wrap">
-          <img src="${item.image}" alt="보기 ${idx + 1}번" />
-        </div>
-        ${
-          state.hiddenRevealed
-            ? `<div class="hidden-caption"><div class="hidden-caption-name">${item.name}</div><div class="hidden-caption-drama">${item.drama} · ${item.era}</div></div>`
-            : ''
+      // 6개 선택지 카드
+      grid.innerHTML = '';
+      choices.forEach((item, idx) => {
+        const card = document.createElement('div');
+        let cls = 'hidden-choice-card';
+        if (state.hiddenRevealed) {
+          if (idx === targetIdx) cls += ' correct';
+          else cls += ' dimmed';
+        } else if (state.hiddenSelectedIdx === idx) {
+          cls += ' selected';
         }
-      `;
+        card.className = cls;
 
-      card.addEventListener('click', () => {
-        if (state.hiddenRevealed) return;
-        state.hiddenSelectedIdx = idx;
-        SoundFX.click();
-        renderHiddenQuiz();
+        card.innerHTML = `
+          <span class="hidden-num-badge">${idx + 1}</span>
+          ${state.hiddenRevealed && idx === targetIdx ? '<span class="hidden-answer-tag">🎉 정답!</span>' : ''}
+          <div class="hidden-img-wrap">
+            <img src="${item.image}" alt="보기 ${idx + 1}번" />
+          </div>
+          ${
+            state.hiddenRevealed
+              ? `<div class="hidden-caption"><div class="hidden-caption-name">${item.name}</div><div class="hidden-caption-drama">${item.drama} · ${item.era}</div></div>`
+              : ''
+          }
+        `;
+
+        card.addEventListener('click', () => {
+          if (state.hiddenRevealed) return;
+          state.hiddenSelectedIdx = idx;
+          SoundFX.click();
+          renderHiddenQuiz();
+        });
+
+        grid.appendChild(card);
       });
-
-      grid.appendChild(card);
-    });
+    }
 
     if (state.hiddenRevealed) state.done.hidden = true;
     renderQuickScoreBar('#hidden-score-bar', 'hidden');
@@ -1483,25 +1531,58 @@
       }
     });
 
-    // 히든 라운드: 역사인물 퀴즈
+    // 히든 라운드: 2단계 역사인물 퀴즈
+    function advanceHiddenStep() {
+      if (state.hiddenStage === 1) {
+        if (!state.hiddenStage1Revealed) {
+          state.hiddenStage1Revealed = true;
+          SoundFX.correct();
+          renderHiddenQuiz();
+        } else {
+          state.hiddenStage = 2;
+          SoundFX.reveal();
+          renderHiddenQuiz();
+        }
+      } else if (!state.hiddenRevealed) {
+        state.hiddenRevealed = true;
+        SoundFX.reveal();
+        launchConfetti(100);
+        renderHiddenQuiz();
+      }
+    }
+
     $('#hidden-target-select').addEventListener('change', (e) => {
       if (!data.hiddenQuiz) data.hiddenQuiz = JSON.parse(JSON.stringify(DEFAULT_DATA.hiddenQuiz));
       data.hiddenQuiz.targetIndex = Number(e.target.value) || 0;
+      state.hiddenStage = 1;
+      state.hiddenStage1Revealed = false;
       state.hiddenSelectedIdx = null;
       state.hiddenRevealed = false;
       saveData();
       SoundFX.click();
       renderHiddenQuiz();
     });
-    $('#hidden-btn-reveal').addEventListener('click', () => {
-      if (!state.hiddenRevealed) {
-        state.hiddenRevealed = true;
-        SoundFX.reveal();
-        launchConfetti(100);
+    $('#hidden-stage1-card').addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      advanceHiddenStep();
+    });
+    $('#hidden-btn-stage1-reveal').addEventListener('click', () => {
+      if (!state.hiddenStage1Revealed) {
+        state.hiddenStage1Revealed = true;
+        SoundFX.correct();
         renderHiddenQuiz();
       }
     });
+    $('#hidden-btn-to-stage2').addEventListener('click', () => {
+      state.hiddenStage = 2;
+      state.hiddenStage1Revealed = true;
+      SoundFX.reveal();
+      renderHiddenQuiz();
+    });
+    $('#hidden-btn-reveal').addEventListener('click', () => advanceHiddenStep());
     $('#hidden-btn-reset').addEventListener('click', () => {
+      state.hiddenStage = 1;
+      state.hiddenStage1Revealed = false;
       state.hiddenSelectedIdx = null;
       state.hiddenRevealed = false;
       SoundFX.click();
